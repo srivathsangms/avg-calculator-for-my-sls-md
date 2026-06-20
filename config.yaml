@@ -1,0 +1,43 @@
+# SLS MD Average Calculator & Plotter Configuration
+
+# Path to the main samples folder containing temperature folders (e.g. C100, C150)
+input_directory: "C:\\Users\\sriva\\Desktop\\samples\\7030"
+
+# Consolidated dataset outputs
+output_csv: "final_dataset.csv"
+output_excel: "final_dataset.xlsx"
+
+# Stages mapping with their sorting order (lower index runs first)
+stages:
+  equili: 0
+  bed: 1
+  laser: 2
+  hold: 3
+  cooling: 4
+
+# Position sheets within Excel files
+positions:
+  S:
+    label: "Start"
+    order: 0
+  M:
+    label: "Middle"
+    order: 1
+  E:
+    label: "End"
+    order: 2
+
+# Columns to average: mapping raw column name (lowercase matched) to target output key
+columns:
+  "coordination": "CoordAvg"
+  "atomic volume": "VolAvg"
+  "cavity radius": "CavAvg"
+  "displacement magnitude": "DispAvg"
+
+# Visualizations setup
+plots:
+  dpi: 600
+  style: "whitegrid"
+  output_dir: "plots"
+  font_family: "DejaVu Sans"
+  font_size: 11
